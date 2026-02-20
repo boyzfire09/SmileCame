@@ -1,0 +1,631 @@
+:root {
+  --primary-color: #5757ba;
+  --text-color: #080808;
+  --accent-color: #ffb6c1;
+  --white: #ffffff;
+}
+
+html,
+body {
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.logo1 {
+  margin-top: 2vh;
+  font-family: "Koulen", sans-serif;
+  font-size: 4vw;
+  color: white;
+  text-align: center;
+}
+
+.logo2 {
+  padding-left: 2em;
+  font-family: "Koulen", sans-serif;
+  font-size: 24px;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: "Kreon", sans-serif;
+  text-align: center;
+  gap: min(5vh, 60px);
+  padding: 5vh 5vw;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.home {
+  background-image: url("/img/Photoboth.jpg");
+}
+
+.instructions,
+.photobooth,
+.download {
+  background-image: url("/img/cloud.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+img {
+  max-width: 80%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.star {
+  margin-top: -70px;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-family: "Kreon", serif;
+  font-size: clamp(18px, 2vw, 20px);
+  background-color: blue;
+  padding: 10px 20px;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 8px;
+}
+
+#ready-btn,
+#start-btn {
+  position: fixed;
+  bottom: calc(46px + 46px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+a {
+  text-decoration: none;
+}
+
+button:hover {
+  background-color: purple;
+}
+
+.footer-text {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "League Spartan", serif;
+  font-size: clamp(12px, 1.2vw, 14px);
+  font-weight: 500;
+  text-align: center;
+  max-width: 90%;
+  color: white;
+}
+
+.photobooth {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#layout-picker {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: white;
+}
+
+#layout-picker button {
+  position: relative;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.camera-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 90%;
+  max-width: 960px;
+  padding: 16px;
+  height: 100vh;
+  justify-content: center;
+}
+
+video {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border: 16px solid var(--white);
+  background-color: var(--white);
+  border-radius: 8px;
+  transform: scaleX(-1);
+  -webkit-transform: scaleX(-1);
+}
+
+#countdown {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: bold;
+  color: orange;
+}
+
+#counter {
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: white;
+}
+
+body.download {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  padding: 60px 20px 40px;
+  box-sizing: border-box;
+  gap: 0;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - 100px);
+  overflow: hidden;
+}
+
+.canvas-wrapper {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  max-width: 30vw;
+  max-height: calc(100vh - 130px);
+  line-height: 0;
+}
+
+#finalCanvas {
+  display: block;
+  max-width: 30vw;
+  max-height: calc(100vh - 130px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+#stickerCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#stickerCanvas.active {
+  pointer-events: all;
+  cursor: crosshair;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  color: white;
+  max-height: calc(100vh - 120px);
+  overflow: hidden;
+}
+
+.right h2 {
+  margin: 0 0 4px 0;
+  font-size: clamp(14px, 1.5vw, 22px);
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  justify-content: center;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+}
+
+.color-grid::-webkit-scrollbar {
+  width: 5px;
+}
+.color-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+.color-grid::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+}
+
+.color-btn {
+  width: clamp(50px, 5vw, 75px);
+  height: clamp(50px, 5vw, 75px);
+  border-radius: 50%;
+  border: 4px solid white;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  background-color: transparent;
+  padding: 0;
+}
+
+.color-btn:hover {
+  transform: scale(1.1);
+  background-color: transparent;
+}
+
+#stickerPanel {
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+}
+
+.sticker-grid::-webkit-scrollbar {
+  width: 5px;
+}
+.sticker-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sticker-grid::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+}
+
+.sticker-btn {
+  width: clamp(50px, 5vw, 65px);
+  height: clamp(50px, 5vw, 65px);
+  font-size: clamp(22px, 2.5vw, 28px);
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: unset;
+  font-family: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.sticker-btn:hover {
+  transform: scale(1.15);
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.sticker-btn.active {
+  border-color: #ff6b9d;
+  background-color: rgba(255, 107, 157, 0.35);
+  transform: scale(1.15);
+}
+
+.sticker-size-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.sticker-size-row label {
+  color: #fff;
+  font-size: 13px;
+  opacity: 0.85;
+  white-space: nowrap;
+  font-family: "Kreon", serif;
+}
+
+.sticker-size-row input[type="range"] {
+  flex: 1;
+  accent-color: #ff6b9d;
+  cursor: pointer;
+}
+
+.sticker-size-row span {
+  color: #fff;
+  font-size: 12px;
+  min-width: 36px;
+  text-align: right;
+}
+
+.sticker-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.sticker-actions button {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12px;
+  font-family: "Kreon", serif;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.sticker-actions button:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.sticker-actions button.danger {
+  border-color: rgba(255, 80, 80, 0.55);
+  background-color: rgba(255, 80, 80, 0.22);
+}
+
+.sticker-actions button.danger:hover {
+  background-color: rgba(255, 80, 80, 0.42);
+}
+
+.button-last {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+#sticker-btn {
+  background-color: #c44dff;
+}
+#sticker-btn:hover {
+  background-color: #9b30d9;
+}
+
+@media (max-width: 768px) {
+  .star {
+    margin-top: -120px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 200px;
+  }
+
+  .logo1 {
+    font-size: 5vw;
+    margin-top: 7vh;
+  }
+
+  img {
+    max-width: 300px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .footer-text {
+    bottom: 10px;
+    font-size: 13px;
+    padding: 4px 8px;
+  }
+
+  .camera-container {
+    max-width: 90%;
+    gap: 12px;
+    height: 100vh;
+  }
+
+  video {
+    max-width: 100%;
+    border-width: 12px;
+  }
+
+  body.download {
+    height: 100vh;
+    overflow: hidden;
+    padding: 55px 12px 40px;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .main-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 95px);
+    overflow: hidden;
+    flex-wrap: nowrap;
+  }
+
+  .canvas-wrapper {
+    flex-shrink: 0;
+    max-width: 38vw;
+    max-height: calc(100vh - 110px);
+  }
+
+  #finalCanvas {
+    max-width: 38vw;
+    max-height: calc(100vh - 110px);
+  }
+
+  .right {
+    flex: 1;
+    gap: 6px;
+    padding: 8px 4px;
+    max-height: calc(100vh - 110px);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .right h2 {
+    font-size: 12px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .color-grid {
+    gap: 6px;
+  }
+  .color-btn {
+    width: 44px;
+    height: 44px;
+    border-width: 3px;
+  }
+
+  .sticker-grid {
+    gap: 6px;
+  }
+  .sticker-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .sticker-size-row label {
+    font-size: 11px;
+  }
+  .sticker-size-row span {
+    font-size: 11px;
+    min-width: 28px;
+  }
+  .sticker-actions button {
+    font-size: 11px;
+    padding: 6px 0;
+  }
+
+  .button-last {
+    margin-top: 6px;
+    gap: 5px;
+  }
+  .button-last button {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.download {
+    padding: 50px 8px 34px;
+  }
+
+  .canvas-wrapper {
+    max-width: 36vw;
+  }
+  #finalCanvas {
+    max-width: 36vw;
+  }
+
+  .right h2 {
+    font-size: 11px;
+  }
+
+  .color-btn {
+    width: 38px;
+    height: 38px;
+    border-width: 2px;
+  }
+  .color-grid {
+    gap: 5px;
+  }
+
+  .sticker-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+  .sticker-grid {
+    gap: 5px;
+  }
+
+  .sticker-actions button {
+    font-size: 10px;
+    padding: 5px 0;
+  }
+  .button-last button {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .footer-text {
+    font-size: 10px;
+  }
+
+  #layout-picker h3 {
+    font-size: 16px;
+  }
+  #layout-picker div {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  video {
+    border-width: 8px;
+    border-radius: 6px;
+  }
+  #countdown {
+    font-size: 18px;
+  }
+  #counter {
+    font-size: 16px;
+  }
+}

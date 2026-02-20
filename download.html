@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmileCam</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Kreon:wght@300..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/iconphoto.png" />
+  </head>
+  <body class="download">
+    <img src="img/logoo.png" width="100" class="logo2" />
+
+    <div class="main-container">
+      <div class="canvas-wrapper">
+        <canvas id="finalCanvas"></canvas>
+        <canvas id="stickerCanvas"></canvas>
+      </div>
+
+      <div class="right">
+        <h2 id="panelTitle">✨ Silahkan Pilih Bingkai Anda ✨</h2>
+
+        <div id="framePanel" class="color-grid">
+          <button class="color-btn" data-color="img/nude.jpg" style="background-image: url(&quot;img/nude.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/blue.jpg" style="background-image: url(&quot;img/blue.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/red.jpg" style="background-image: url(&quot;img/red.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/bintang.jpg" style="background-image: url(&quot;img/bintang.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/matcha.jpg" style="background-image: url(&quot;img/matcha.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/love.jpg" style="background-image: url(&quot;img/love.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/love2.jpg" style="background-image: url(&quot;img/love2.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/love3.jpg" style="background-image: url(&quot;img/love3.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/love4.jpg" style="background-image: url(&quot;img/love4.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/love5.jpg" style="background-image: url(&quot;img/love5.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/hallowen.jpg" style="background-image: url(&quot;img/hallowen.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/hallowen2.jpg" style="background-image: url(&quot;img/hallowen2.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/ikann.jpg" style="background-image: url(&quot;img/ikann.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/ikan2.jpg" style="background-image: url(&quot;img/ikan2.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/galaxy.jpg" style="background-image: url(&quot;img/galaxy.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/galaxy2.jpg" style="background-image: url(&quot;img/galaxy2.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/freddy.jpg" style="background-image: url(&quot;img/freddy.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/disney.jpg" style="background-image: url(&quot;img/disney.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/bola.jpg" style="background-image: url(&quot;img/bola.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/bgred.jpg" style="background-image: url(&quot;img/bgred.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/bggradient.jpg" style="background-image: url(&quot;img/bggradient.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/sakura.jpg" style="background-image: url(&quot;img/sakura.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/love6.png" style="background-image: url(&quot;img/love6.png&quot;)"></button>
+          <button class="color-btn" data-color="img/gold.jpg" style="background-image: url(&quot;img/gold.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/bears.jpg" style="background-image: url(&quot;img/bears.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/flower.jpg" style="background-image: url(&quot;img/flower.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/kitty.jpg" style="background-image: url(&quot;img/kitty.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/laut.jpg" style="background-image: url(&quot;img/laut.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/lotso.jpg" style="background-image: url(&quot;img/lotso.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/batik.jpg" style="background-image: url(&quot;img/batik.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/bird.jpg" style="background-image: url(&quot;img/bird.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/permen.jpg" style="background-image: url(&quot;img/permen.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/gradient.jpg" style="background-image: url(&quot;img/gradient.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/gradient2.jpg" style="background-image: url(&quot;img/gradient2.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/spiderman.jpg" style="background-image: url(&quot;img/spiderman.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/jujutsu.jpg" style="background-image: url(&quot;img/jujutsu.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/alien.jpg" style="background-image: url(&quot;img/alien.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/onepiece.jpg" style="background-image: url(&quot;img/onepiece.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/toy.jpg" style="background-image: url(&quot;img/toy.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/toy2.jpg" style="background-image: url(&quot;img/toy2.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/squad.jpg" style="background-image: url(&quot;img/squad.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/pvz.jpg" style="background-image: url(&quot;img/pvz.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/pelangi.jpg" style="background-image: url(&quot;img/pelangi.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/monster.jpg" style="background-image: url(&quot;img/monster.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/doraemon.jpg" style="background-image: url(&quot;img/doraemon.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/sonic.jpg" style="background-image: url(&quot;img/sonic.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/daun.jpg" style="background-image: url(&quot;img/daun.jpg&quot;)"></button>
+          <button class="color-btn" data-color="img/desa.jpg" style="background-image: url(&quot;img/desa.jpg&quot;)"></button>
+        </div>
+
+        <div id="stickerPanel" style="display: none; width: 100%; flex-direction: column; gap: 6px">
+          <div class="sticker-grid">
+            <button class="sticker-btn" data-emoji="😀">😀</button>
+            <button class="sticker-btn" data-emoji="😎">😎</button>
+            <button class="sticker-btn" data-emoji="🥰">🥰</button>
+            <button class="sticker-btn" data-emoji="😜">😜</button>
+            <button class="sticker-btn" data-emoji="🤩">🤩</button>
+            <button class="sticker-btn" data-emoji="😂">😂</button>
+            <button class="sticker-btn" data-emoji="😍">😍</button>
+            <button class="sticker-btn" data-emoji="🥳">🥳</button>
+            <button class="sticker-btn" data-emoji="🤪">🤪</button>
+            <button class="sticker-btn" data-emoji="😏">😏</button>
+            <button class="sticker-btn" data-emoji="🤓">🤓</button>
+            <button class="sticker-btn" data-emoji="😇">😇</button>
+            <button class="sticker-btn" data-emoji="🥶">🥶</button>
+            <button class="sticker-btn" data-emoji="🤤">🤤</button>
+            <button class="sticker-btn" data-emoji="🐰">🐰</button>
+            <button class="sticker-btn" data-emoji="🐷">🐷</button>
+            <button class="sticker-btn" data-emoji="🐶">🐶</button>
+            <button class="sticker-btn" data-emoji="🐵">🐵</button>
+            <button class="sticker-btn" data-emoji="😻">😻</button>
+            <button class="sticker-btn" data-emoji="🤖">🤖</button>
+            <button class="sticker-btn" data-emoji="💩">💩</button>
+            <button class="sticker-btn" data-emoji="👻">👻</button>
+            <button class="sticker-btn" data-emoji="😈">😈</button>
+            <button class="sticker-btn" data-emoji="👽">👽</button>
+            <button class="sticker-btn" data-emoji="🤡">🤡</button>
+            <button class="sticker-btn" data-emoji="👺">👺</button>
+            <button class="sticker-btn" data-emoji="👑">👑</button>
+            <button class="sticker-btn" data-emoji="🎩">🎩</button>
+            <button class="sticker-btn" data-emoji="🕶️">🕶️</button>
+            <button class="sticker-btn" data-emoji="🎀">🎀</button>
+            <button class="sticker-btn" data-emoji="🎉">🎉</button>
+            <button class="sticker-btn" data-emoji="💎">💎</button>
+            <button class="sticker-btn" data-emoji="👓">👓</button>
+            <button class="sticker-btn" data-emoji="🪄">🪄</button>
+            <button class="sticker-btn" data-emoji="🦋">🦋</button>
+            <button class="sticker-btn" data-emoji="🌸">🌸</button>
+            <button class="sticker-btn" data-emoji="🌟">🌟</button>
+            <button class="sticker-btn" data-emoji="⭐">⭐</button>
+            <button class="sticker-btn" data-emoji="🌈">🌈</button>
+            <button class="sticker-btn" data-emoji="❄️">❄️</button>
+            <button class="sticker-btn" data-emoji="🔥">🔥</button>
+            <button class="sticker-btn" data-emoji="💫">💫</button>
+            <button class="sticker-btn" data-emoji="✨">✨</button>
+            <button class="sticker-btn" data-emoji="🌺">🌺</button>
+            <button class="sticker-btn" data-emoji="🐳">🐳</button>
+            <button class="sticker-btn" data-emoji="💏">💏</button>
+            <button class="sticker-btn" data-emoji="🗿">🗿</button>
+            <button class="sticker-btn" data-emoji="🫰">🫰</button>
+            <button class="sticker-btn" data-emoji="🫶">🫶</button>
+            <button class="sticker-btn" data-emoji="🤌">🤌</button>
+            <button class="sticker-btn" data-emoji="🎃">🎃</button>
+            <button class="sticker-btn" data-emoji="👙">👙</button>
+            <button class="sticker-btn" data-emoji="❤️">❤️</button>
+            <button class="sticker-btn" data-emoji="💕">💕</button>
+            <button class="sticker-btn" data-emoji="🎊">🎊</button>
+            <button class="sticker-btn" data-emoji="👗">👗</button>
+            <button class="sticker-btn" data-emoji="💋">💋</button>
+            <button class="sticker-btn" data-emoji="💍">💍</button>
+            <button class="sticker-btn" data-emoji="💖">💖</button>
+            <button class="sticker-btn" data-emoji="💝">💝</button>
+            <button class="sticker-btn" data-emoji="🩷">🩷</button>
+            <button class="sticker-btn" data-emoji="🦄">🦄</button>
+            <button class="sticker-btn" data-emoji="🐱">🐱</button>
+            <button class="sticker-btn" data-emoji="🐸">🐸</button>
+            <button class="sticker-btn" data-emoji="🐧">🐧</button>
+            <button class="sticker-btn" data-emoji="🦊">🦊</button>
+            <button class="sticker-btn" data-emoji="🐔">🐔</button>
+            <button class="sticker-btn" data-emoji="🐼">🐼</button>
+            <button class="sticker-btn" data-emoji="🐽">🐽</button>
+            <button class="sticker-btn" data-emoji="💙">💙</button>
+            <button class="sticker-btn" data-emoji="🍕">🍕</button>
+            <button class="sticker-btn" data-emoji="🍦">🍦</button>
+            <button class="sticker-btn" data-emoji="🎂">🎂</button>
+            <button class="sticker-btn" data-emoji="🍓">🍓</button>
+            <button class="sticker-btn" data-emoji="🧁">🧁</button>
+          </div>
+
+          <div class="sticker-size-row">
+            <label>Ukuran:</label>
+            <input type="range" id="stickerSize" min="30" max="150" value="60" />
+            <span id="stickerSizeVal">60px</span>
+          </div>
+
+          <div class="sticker-actions">
+            <button id="undoStickerBtn" style="color: blue">↩ Undo</button>
+            <button id="clearStickersBtn" class="danger" style="color: red">🗑 Hapus Semua</button>
+          </div>
+        </div>
+
+        <div class="button-last">
+          <a href="photobooth.html"><button>Ulang</button></a>
+          <button id="sticker-btn">🎨 Stiker</button>
+          <button id="download-btn">Download</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/download.js"></script>
+  </body>
+</html>

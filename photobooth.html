@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmileCam</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Kreon:wght@300..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/iconphoto.png" />
+  </head>
+  <body class="photobooth">
+    <div>
+      <img src="img/logoo.png" width="100" class="logo2" />
+    </div>
+
+    <div id="layout-picker">
+      <h3 style="color: rgba(101, 46, 126, 0.966)">📸 Pilih Layout Foto 📸</h3>
+      <div style="display: flex; gap: 20px; justify-content: center">
+        <button onclick="selectLayout('vertical')">Strip Photo</button>
+        <button onclick="selectLayout('grid')">Postcard Photo</button>
+      </div>
+    </div>
+
+    <div class="camera-container" id="camera-section" style="display: none">
+      <div id="countdown">Mengambil Foto.....</div>
+      <video id="video" autoplay playsinline muted></video>
+      <div id="counter">0/4</div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
